@@ -1,0 +1,206 @@
+/* =============================================
+   GLOBAL.CSS — shared across all pages
+   Token system:
+   - Background: #0E0E0E (near-black)
+   - Surface:    #161616
+   - Border:     #2A2A2A
+   - Text:       #E8E4DC (warm off-white)
+   - Muted:      #7A7670
+   - Accent:     #C8F04A (acid chartreuse)
+   - Type: 'DM Mono' utility + 'Playfair Display' display
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:       #0E0E0E;
+  --surface:  #161616;
+  --border:   #2A2A2A;
+  --text:     #E8E4DC;
+  --muted:    #7A7670;
+  --accent:   #C8F04A;
+  --font-mono: 'DM Mono', monospace;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --max-w: 800px;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+.animated-underline {
+  position: relative;
+  text-decoration: none;
+}
+
+.animated-underline::after {
+  position: absolute;
+  right: 50%;
+  bottom: -0.15rem;
+  left: 50%;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  transition: right 0.22s ease, left 0.22s ease;
+}
+
+.animated-underline:hover::after,
+.animated-underline:focus-visible::after {
+  right: 0;
+  left: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---- NAV ---- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 2rem;
+  background: rgba(14,14,14,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-name {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.site-nav ul a {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: lowercase;
+  transition: color 0.15s;
+}
+
+.site-nav ul a:hover,
+.site-nav ul a.active {
+  color: var(--text);
+}
+
+/* ---- FOOTER ---- */
+.site-footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 6rem;
+}
+
+/* ---- UTILITIES ---- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+}
+
+/* ---- WORK IN PROGRESS ---- */
+.wip-section {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 5rem 0 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.wip-label {
+  margin-bottom: 1rem;
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+}
+
+.wip-section h2 {
+  max-width: 620px;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.15;
+}
+
+.wip-section p:not(.wip-label) {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.wip-link {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--text);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  border-bottom: 1px solid rgba(232,228,220,0.4);
+}
+
+.wip-link:hover {
+  border-bottom-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-nav {
+    padding: 1rem 1.25rem;
+  }
+  .site-nav ul {
+    gap: 1.2rem;
+  }
+
+  .wip-section {
+    padding-top: 3.5rem;
+  }
+}

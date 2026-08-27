@@ -1,0 +1,135 @@
+/* =============================================
+   WORK.CSS — individual work detail pages
+   ============================================= */
+
+.work-main {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 6rem;
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 3rem;
+  transition: color 0.15s;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.work-header {
+  margin-bottom: 4rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.work-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.4rem;
+}
+
+.work-company {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.work-section {
+  margin-bottom: 3rem;
+}
+
+.work-section-heading {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  text-transform: lowercase;
+  margin-bottom: 1.2rem;
+  font-weight: 400;
+  scroll-margin-top: 5rem;
+}
+
+.work-section p {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: #C8C4BC;
+  white-space: pre-line;
+}
+
+.highlight-label a {
+  color: var(--accent);
+  transition: color 0.15s;
+}
+
+.highlight-label a:hover {
+  color: var(--text);
+}
+
+/* Stat highlights */
+.work-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.highlight-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.highlight-number {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.highlight-label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.highlight-label a {
+  align-self: flex-start;
+  display: block;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.work-stack {
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 600px) {
+  .work-main {
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .work-highlights {
+    grid-template-columns: 1fr 1fr;
+  }
+}
