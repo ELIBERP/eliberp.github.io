@@ -1,12 +1,13 @@
 /* =============================================
    GLOBAL.CSS — shared across all pages
    Token system:
-   - Background: #0E0E0E (near-black)
-   - Surface:    #161616
-   - Border:     #2A2A2A
+   - Background: #1E1E24 (charcoal)
+   - Surface:    #26262D (raised cards)
+   - Border:     #33333C
    - Text:       #E8E4DC (warm off-white)
-   - Muted:      #7A7670
-   - Accent:     #C8F04A (acid chartreuse)
+   - Muted:      #928E88
+   - Accent:     #B9C0DA (lavender-grey)
+   - Glow:       accent at 18% behind hero + work pages
    - Type: 'DM Mono' utility + 'Playfair Display' display
    ============================================= */
 
@@ -19,12 +20,12 @@
 }
 
 :root {
-  --bg:       #0E0E0E;
-  --surface:  #161616;
-  --border:   #2A2A2A;
+  --bg:       #1E1E24;
+  --surface:  #26262D;
+  --border:   #33333C;
   --text:     #E8E4DC;
-  --muted:    #7A7670;
-  --accent:   #C8F04A;
+  --muted:    #928E88;
+  --accent:   #B9C0DA;
   --font-mono: 'DM Mono', monospace;
   --font-display: 'Playfair Display', Georgia, serif;
   --max-w: 800px;
@@ -90,7 +91,7 @@ img {
   align-items: center;
   justify-content: space-between;
   padding: 1.1rem 2rem;
-  background: rgba(14,14,14,0.92);
+  background: rgba(30,30,36,0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -120,6 +121,22 @@ img {
 .site-nav ul a:hover,
 .site-nav ul a.active {
   color: var(--text);
+}
+
+/* ---- DEPTH: lavender glow + lit card edges ---- */
+.hero {
+  background: radial-gradient(ellipse 60% 50% at 20% 0%, rgba(185,192,218,0.18), transparent 70%);
+}
+
+/* work pages: glow on the full-width page, not the 660px column */
+body:has(.work-main) {
+  background: radial-gradient(ellipse 900px 520px at 20% 0%, rgba(185,192,218,0.18), transparent 70%) no-repeat, var(--bg);
+}
+
+/* extra class keeps this above the `border` shorthand in resume.css / work.css */
+.grid-two .entry.compact,
+.work-highlights .highlight-item {
+  border-top-color: rgba(185,192,218,0.35);
 }
 
 /* ---- FOOTER ---- */

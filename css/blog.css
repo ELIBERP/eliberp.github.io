@@ -187,7 +187,7 @@
 
 .post-body a {
   color: var(--accent);
-  border-bottom: 1px solid rgba(200,240,74,0.3);
+  border-bottom: 1px solid rgba(185,192,218,0.3);
   transition: border-color 0.15s;
 }
 
